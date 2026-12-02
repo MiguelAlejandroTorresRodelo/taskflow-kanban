@@ -1,5 +1,5 @@
 const SUPABASE_URL = "https://buaodlhpxtrlygjwjkba.supabase.co";
-const SUPABASE_KEY = "sb_publishable_e4L9nR2LRxvZX6x73I6l8A_olw9Tzbh";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJ1YW9kbGhweHRybHlnandqa2JhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyMzc3OTksImV4cCI6MjExMTgxMzc5OX0.hiQbxlml1Vrmy2h1TyI-eYqAckXF12MqkMseK9ObCAs";
 
 const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const STORAGE_KEY = "taskflow_tareas";

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow Kanban – Gestor Visual de Tareas</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>TaskFlow Kanban</h1>
+      <span id="sync-status" class="badge online">● Sincronizado con Supabase Cloud</span>
+    </div>
+    <div class="controls">
+      <input type="text" id="search-input" placeholder="Buscar tarea..." />
+      <select id="filter-priority">
+        <option value="Todas">Todas las prioridades</option>
+        <option value="Alta">Prioridad Alta</option>
+        <option value="Media">Prioridad Media</option>
+        <option value="Baja">Prioridad Baja</option>
+      </select>
+    </div>
+  </header>
+
+  <section class="new-task-bar">
+    <form id="task-form">
+      <input type="text" id="task-title" maxlength="60" placeholder="Título de la tarea (máx. 60 caracteres)..." required />
+      <input type="text" id="task-desc" placeholder="Descripción breve (opcional)..." />
+      <select id="task-priority">
+        <option value="Alta">Alta</option>
+        <option value="Media" selected>Media</option>
+        <option value="Baja">Baja</option>
+      </select>
+      <button type="submit">+ Agregar Tarea</button>
+    </form>
+  </section>
+
+  <main class="board">
+    <div class="column" data-estado="Por hacer">
+      <h2>Por hacer <span id="count-Por hacer">(0)</span></h2>
+      <div class="task-list" id="list-Por hacer"></div>
+    </div>
+    <div class="column" data-estado="En progreso">
+      <h2>En progreso <span id="count-En progreso">(0)</span></h2>
+      <div class="task-list" id="list-En progreso"></div>
+    </div>
+    <div class="column" data-estado="Terminado">
+      <h2>Terminado <span id="count-Terminado">(0)</span></h2>
+      <div class="task-list" id="list-Terminado"></div>
+    </div>
+  </main>
+
+  <script type="module" src="boardController.js"></script>
+</body>
+</html>
